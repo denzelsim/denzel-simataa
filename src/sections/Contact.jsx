@@ -11,12 +11,42 @@ const initialForm = {
 
 function Contact() {
 	const [sent, setSent] = useState(false)
+	const [sending, setSending] = useState(false)
+	const [error, setError] = useState('')
 	const [form, setForm] = useState(initialForm)
 
-	function handleSubmit(event) {
+	async function handleSubmit(event) {
 		event.preventDefault()
-		setSent(true)
-		setForm(initialForm)
+		setSending(true)
+		setError('')
+
+		try {
+			const response = await fetch('https://formsubmit.co/ajax/denzelsimataa97@gmail.com', {
+				method: 'POST',
+				headers: {
+					Accept: 'application/json',
+				},
+				body: new URLSearchParams({
+					name: form.name,
+					email: form.email,
+					subject: form.subject,
+					message: form.message,
+					_captcha: 'false',
+					_template: 'table',
+				}),
+			})
+
+			if (!response.ok) {
+				throw new Error('Message could not be sent.')
+			}
+
+			setSent(true)
+			setForm(initialForm)
+		} catch {
+			setError('Unable to send your message right now. Please try again in a moment.')
+		} finally {
+			setSending(false)
+		}
 	}
 
 	return (
@@ -109,11 +139,14 @@ function Contact() {
 
 								<button
 									type="submit"
+									disabled={sending}
 									className="inline-flex items-center gap-2 rounded-full bg-foreground px-8 py-3.5 text-sm font-semibold text-background transition-colors hover:opacity-90"
 								>
 									<Send size={14} />
-									Send Message
+									{sending ? 'Sending...' : 'Send Message'}
 								</button>
+
+								{error ? <p className="text-sm text-red-500">{error}</p> : null}
 							</form>
 						)}
 					</div>
