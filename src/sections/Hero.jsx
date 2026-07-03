@@ -21,10 +21,14 @@ function Hero() {
             </p>
 
             <div className="flex flex-wrap items-center gap-7">
-              <button className="inline-flex items-center gap-2.5 rounded-full bg-foreground px-7 py-3.5 text-base font-semibold text-background transition-colors hover:opacity-90">
+              <a
+                href="/Denzel%20Simataa%20Resume.pdf"
+                download
+                className="inline-flex items-center gap-2.5 rounded-full bg-foreground px-7 py-3.5 text-base font-semibold text-background transition-colors hover:opacity-90"
+              >
                 <Download size={17} />
                 Download CV
-              </button>
+              </a>
               {/*
               <div className="flex items-center gap-4">
                 {SOCIAL_LINKS.map(({ mark, label }) => (
